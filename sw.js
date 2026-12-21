@@ -7,7 +7,7 @@
 //      Instalação agora baixa o HTML direto da rede (ignora cache HTTP).
 // ════════════════════════════════════════════════════════════════════
 
-var CACHE = 'caelmo-v20';
+var CACHE = 'caelmo-v43';
 
 var SHELL = [
   './',
@@ -77,9 +77,7 @@ self.addEventListener('fetch', function(e) {
 
           if (res && res.ok) {
 
-            caches.open(CACHE).then(function(cache) {
-              cache.put(req, res.clone());
-            });
+            var copia = res.clone(); caches.open(CACHE).then(function(cache) { cache.put(req, copia); });
 
           }
 
@@ -93,9 +91,7 @@ self.addEventListener('fetch', function(e) {
 
         if (res && res.ok) {
 
-          caches.open(CACHE).then(function(cache) {
-            cache.put(req, res.clone());
-          });
+          var copia = res.clone(); caches.open(CACHE).then(function(cache) { cache.put(req, copia); });
 
         }
 
